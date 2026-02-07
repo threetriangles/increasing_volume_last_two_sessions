@@ -1,0 +1,15 @@
+/* Two consecutive days of volume increase */
+price between 20 and 1200
+volume is above volume 1 day ago
+volume 1 day ago is above volume 2 days ago
+volume is above 2000000
+add column Volume
+
+/* Two same-colored candles (both green OR both red) */
+set{body, close - open}
+set{body1, close 1 day ago - open 1 day ago}
+set{samecolor, body * body1}
+samecolor is above 0
+
+/* Optionable stocks filter */
+is optionable
